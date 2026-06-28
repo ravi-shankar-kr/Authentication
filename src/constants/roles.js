@@ -1,0 +1,67 @@
+export const SYSTEM_ROLES = {
+  ADMIN: "admin",
+  MANAGER: "manager",
+  WAREHOUSE_STAFF: "warehouse_staff",
+  SHOP_STAFF: "shop_staff",
+  CASHIER: "cashier",
+  VIEWER: "viewer",
+};
+
+export const PERMISSIONS = {
+  BUSINESS_READ: "business:read",
+  BUSINESS_UPDATE: "business:update",
+  USER_CREATE: "user:create",
+  USER_READ: "user:read",
+  USER_UPDATE: "user:update",
+  USER_DELETE: "user:delete",
+  USER_SUSPEND: "user:suspend",
+  ROLE_CREATE: "role:create",
+  ROLE_READ: "role:read",
+  ROLE_UPDATE: "role:update",
+  ROLE_DELETE: "role:delete",
+  PERMISSION_CREATE: "permission:create",
+  PERMISSION_READ: "permission:read",
+  ROLE_PERMISSION_ASSIGN: "role_permission:assign",
+  SESSION_READ: "session:read",
+  SESSION_DELETE: "session:delete",
+  AUDIT_READ: "audit:read",
+  REPORT_READ: "report:read",
+  BILL_CREATE: "bill:create",
+  BILL_RETURN: "bill:return",
+  INVENTORY_READ: "inventory:read",
+  INVENTORY_TRANSFER: "inventory:transfer",
+};
+
+export const DEFAULT_ROLE_PERMISSIONS = {
+  [SYSTEM_ROLES.ADMIN]: Object.values(PERMISSIONS),
+  [SYSTEM_ROLES.MANAGER]: [
+    PERMISSIONS.BUSINESS_READ,
+    PERMISSIONS.USER_READ,
+    PERMISSIONS.ROLE_READ,
+    PERMISSIONS.PERMISSION_READ,
+    PERMISSIONS.SESSION_READ,
+    PERMISSIONS.REPORT_READ,
+    PERMISSIONS.INVENTORY_READ,
+    PERMISSIONS.AUDIT_READ,
+  ],
+  [SYSTEM_ROLES.WAREHOUSE_STAFF]: [
+    PERMISSIONS.INVENTORY_READ,
+    PERMISSIONS.INVENTORY_TRANSFER,
+    PERMISSIONS.BUSINESS_READ,
+  ],
+  [SYSTEM_ROLES.SHOP_STAFF]: [
+    PERMISSIONS.INVENTORY_READ,
+    PERMISSIONS.BUSINESS_READ,
+  ],
+  [SYSTEM_ROLES.CASHIER]: [
+    PERMISSIONS.BILL_CREATE,
+    PERMISSIONS.BILL_RETURN,
+    PERMISSIONS.BUSINESS_READ,
+  ],
+  [SYSTEM_ROLES.VIEWER]: [
+    PERMISSIONS.BUSINESS_READ,
+    PERMISSIONS.USER_READ,
+    PERMISSIONS.ROLE_READ,
+    PERMISSIONS.PERMISSION_READ,
+  ],
+};
